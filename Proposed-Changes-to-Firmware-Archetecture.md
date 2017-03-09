@@ -19,3 +19,5 @@ It would be possible to use multiple calibrations to correct for the different r
 
 A better more simple solution is to change the firmware architecture to look like this:
 ![](https://s16.postimg.org/4kobza105/New_Archetecture.jpg)
+
+This system uses a second PID loop to regulate the motor's speed which will correct for an inconsistency in the motor response to voltage.
