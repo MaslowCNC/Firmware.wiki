@@ -1,0 +1,27 @@
+# Maslow Firmware Setup
+
+Installing new firmware on your machine is important. We will be coming out with new firmware versions weekly so at least at first be prepared to do this regularly. This process will also install the proper drivers to connect to your Arduino on some older computers so if you have trouble connecting it can be helpful to do this process on the same computer you will control the machine with.
+
+### Step 1: Connect Your Arduino
+Connect your Arduino to your computer using the provided USB cable.
+
+### Step 2: Download The Arduino IDE
+Download the Arduino IDE from [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software). Note: It looks like Arduino just came out with a new web-based IDE. I have not tested it yet, so I recommend the old school download version.
+
+### Step 3: Download The Latest Maslow Firmware
+Open the Maslow Firmware in the Arduino IDE. You can always download the latest version from https://github.com/MaslowCNC/Firmware. Use the **"Clone or Download"** button on the right side, then click **"Download Zip"**.
+
+### Step 4: Open Firmware
+Click **File -> Open** and then open the firmware by selecting cnc_ctrl_v1.ino
+
+### Step 5: Select The Board Type
+Select the board type by clicking **Tools -> Board -> Arduino/Genuino Mega or Mega 2560**
+
+### Step 6: Select The Serial Port 
+Select the correct port to connect to by clicking **Tools -> Port -> Your Port**. On Windows this will be something like COM3, on Mac and Linux computers it will be something like dev/tty/. You can find the right one by plugging and unplugging your Arduino board and checking which option disappears. 
+
+### Step 7: Upload The Firmware
+Upload the newest firmware to your machine by clicking the upload button in the top left corner.
+
+### Step 8: Finish
+You are now running the latest firmware. 
