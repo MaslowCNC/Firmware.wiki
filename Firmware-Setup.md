@@ -7,22 +7,27 @@ Connect your Arduino to your computer using the provided USB cable.
 
 ### Step 2: Download The Arduino IDE
 Download the Arduino IDE from [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software). Note: It looks like Arduino just came out with a new web-based IDE. I have not tested it yet, so I recommend the old school download version.
-![Download IDE](/Documentation/Download Firmware.JPG)
+![Download IDE](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Download%20IDE.JPG)
 
 ### Step 3: Download The Latest Maslow Firmware
 Open the Maslow Firmware in the Arduino IDE. You can always download the latest version from https://github.com/MaslowCNC/Firmware. Use the **"Clone or Download"** button on the right side, then click **"Download Zip"**.
+![Download Firmware](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Download%20Firmware.JPG)
 
 ### Step 4: Open Firmware
 Click **File -> Open** and then open the firmware by selecting cnc_ctrl_v1.ino
+![Open Firmware](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Open%20Firmware.JPG)
 
 ### Step 5: Select The Board Type
 Select the board type by clicking **Tools -> Board -> Arduino/Genuino Mega or Mega 2560**
+![Select Board Type](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Select%20Board.JPG)
 
 ### Step 6: Select The Serial Port 
 Select the correct port to connect to by clicking **Tools -> Port -> Your Port**. On Windows this will be something like COM3, on Mac and Linux computers it will be something like dev/tty/. You can find the right one by plugging and unplugging your Arduino board and checking which option disappears. 
+![Select Serial Port](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Select%20COM%20Port.JPG)
 
 ### Step 7: Upload The Firmware
 Upload the newest firmware to your machine by clicking the upload button in the top left corner.
+![Upload Firmware](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Upload.JPG)
 
 ### Step 8: Finish
 You are now running the latest firmware. 
