@@ -7,6 +7,7 @@ Connect your Arduino to your computer using the provided USB cable.
 
 ### Step 2: Download The Arduino IDE
 Download the Arduino IDE from [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software). Note: It looks like Arduino just came out with a new web-based IDE. I have not tested it yet, so I recommend the old school download version.
+![Download](/Documentation/Download Firmware.JPG)
 
 ### Step 3: Download The Latest Maslow Firmware
 Open the Maslow Firmware in the Arduino IDE. You can always download the latest version from https://github.com/MaslowCNC/Firmware. Use the **"Clone or Download"** button on the right side, then click **"Download Zip"**.
