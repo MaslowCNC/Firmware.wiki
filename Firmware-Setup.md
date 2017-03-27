@@ -10,7 +10,7 @@ Download the Arduino IDE from [https://www.arduino.cc/en/Main/Software](https://
 ![Download IDE](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Download%20IDE.JPG)
 
 ### Step 3: Download The Latest Maslow Firmware
-Open the Maslow Firmware in the Arduino IDE. You can always download the latest version from https://github.com/MaslowCNC/Firmware. Use the **"Clone or Download"** button on the right side, then click **"Download Zip"**.
+Open the Maslow Firmware in the Arduino IDE. You can always download the latest version from https://github.com/MaslowCNC/Firmware. Use the **"Clone or Download"** button on the right side, then click **"Download Zip"**. Extract the files from the zip folder.
 ![Download Firmware](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Download%20Firmware.JPG)
 
 ### Step 4: Open Firmware
