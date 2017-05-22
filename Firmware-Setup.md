@@ -30,4 +30,7 @@ Upload the newest firmware to your machine by clicking the upload button in the 
 ![Upload Firmware](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Upload.JPG)
 
 ### Step 8: Finish
-You are now running the latest firmware. 
+You are now running the latest firmware.
+
+### Step 9: Proceed
+You have finished setting up the Maslow firmware. Proceed to the [next step](https://github.com/MaslowCNC/GroundControl/wiki/How-to-Install-Ground-Control) to install Ground Control on your OS.
