@@ -1,4 +1,4 @@
-**MaslowCNC Wiki Pages:** [Electronics](https://github.com/MaslowCNC/Electronics/wiki) | **Firmware** | [Mechanics](https://github.com/MaslowCNC/Mechanics/wiki) | [Software](https://github.com/MaslowCNC/GroundControl/wiki) | | [Community Garden](https://github.com/MaslowCNC/Community-Garden/wiki)
+**MaslowCNC Wiki:** [Electronics](https://github.com/MaslowCNC/Electronics/wiki) | **Firmware** | [Mechanics](https://github.com/MaslowCNC/Mechanics/wiki) | [Software](https://github.com/MaslowCNC/GroundControl/wiki) | | [Community Garden](https://github.com/MaslowCNC/Community-Garden/wiki)
 
 # Maslow Firmware Setup
 
