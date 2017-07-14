@@ -1,4 +1,5 @@
-**MaslowCNC:** [Electronics](https://github.com/MaslowCNC/Electronics/wiki) | **Firmware** | [Mechanics](https://github.com/MaslowCNC/Mechanics/wiki) | [Software](https://github.com/MaslowCNC/GroundControl/wiki)
+**MaslowCNC Wiki:** [Electronics](https://github.com/MaslowCNC/Electronics/wiki) | **Firmware** | [Mechanics](https://github.com/MaslowCNC/Mechanics/wiki) | [Software](https://github.com/MaslowCNC/GroundControl/wiki) | | [Community Garden](https://github.com/MaslowCNC/Community-Garden/wiki)
+
 
 In last week's update we proposed a change to the firmware architecture to replace motor calibration with a second PID loop. 
 
