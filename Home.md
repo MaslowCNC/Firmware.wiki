@@ -1,3 +1,5 @@
 **MaslowCNC:** [Electronics](https://github.com/MaslowCNC/Electronics/wiki) | **Firmware** | [Mechanics](https://github.com/MaslowCNC/Mechanics/wiki) | [Software](https://github.com/MaslowCNC/GroundControl/wiki) | [Community Garden](https://github.com/MaslowCNC/Community-Garden/wiki)
 
 Welcome to the Firmware wiki!
+
+[Firmware Setup](https://github.com/MaslowCNC/Firmware/wiki/Firmware-Setup)
