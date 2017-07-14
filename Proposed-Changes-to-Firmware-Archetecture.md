@@ -1,3 +1,5 @@
+**MaslowCNC:** [Electronics](https://github.com/MaslowCNC/Electronics/wiki) | **Firmware** | [Mechanics](https://github.com/MaslowCNC/Mechanics/wiki) | [Software](https://github.com/MaslowCNC/GroundControl/wiki)
+
 In last week's update we proposed a change to the firmware architecture to replace motor calibration with a second PID loop. 
 
 The way the system works currently is that the PID loop continuously reads the encoder position and commands the motor to change speed to correct. 
