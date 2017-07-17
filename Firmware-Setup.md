@@ -29,7 +29,7 @@ Select the correct port to connect to by clicking **Tools -> Port -> Your Port**
 ![Select Serial Port](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Select%20COM%20Port.JPG)
 
 ### Step 7: Upload The Firmware
-Upload the newest firmware to your machine by clicking the upload button in the top left corner.  Linux users: if you are getting timeout or permissions errors, you may need to add your username to the dialout group and then logout and back in.  https://askubuntu.com/questions/112568/how-do-i-allow-a-non-default-user-to-use-serial-device-ttyusb0
+Upload the newest firmware to your machine by clicking the upload button in the top left corner.  _Linux users_: if you are getting timeout or permissions errors, you may need to add your username to the `dialout` group and then logout and back in.  [Instructions here.](https://askubuntu.com/questions/112568/how-do-i-allow-a-non-default-user-to-use-serial-device-ttyusb0)
 ![Upload Firmware](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Upload.JPG)
 
 ### Step 8: Finish
