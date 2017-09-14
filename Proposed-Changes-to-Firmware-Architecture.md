@@ -1,5 +1,6 @@
 **[MaslowCNC](https://github.com/MaslowCNC) Wiki:** [Electronics](https://github.com/MaslowCNC/Electronics/wiki) | **[Firmware](https://github.com/MaslowCNC/Firmware/wiki)** | [Mechanics](https://github.com/MaslowCNC/Mechanics/wiki) | [Software](https://github.com/MaslowCNC/GroundControl/wiki) | [Community Garden](https://github.com/MaslowCNC/CommunityGarden/wiki)
 
+_Note_: This is an archive of an old discussion.  Right now (September 14, 2017) the two controller setup discussed in this discussion is how the system works.  
 
 In last week's update we proposed a change to the firmware architecture to replace motor calibration with a second PID loop. 
 
