@@ -1,14 +1,16 @@
+## Intro
+
 The firmware used two PID controllers for each axis.  The internet is full of articles describing what a PID controller is, [Wikipedia - PID Controller](https://en.wikipedia.org/wiki/PID_controller). GroundControl allows the user to tweak three values for each controller so that it is tuned properly for the user's setup.  Again, the internet is full of articles describing various philosophies about how to tune such a system, again see the Wikipedia page.
 
 Users of a stock MaslowCNC never need to tune their PID controllers, the default settings were selected using the stock machine.  However, users with different motors or setups may benefit from some tweaking.
 
 This purpose of this page is to document the functions built into the Firmware that allow you to test various PID settings.
 
-Controllers
+## Controllers
 
 As mentioned the firmware uses two PID controllers in series for each axis.  A positional controller and a velocity controller.  The positional controller attempts to move the router to the desired position by outputting a desired movement speed.  The velocity controller attempts to achieve the desired speed and by outputting a motor voltage.
 
-Velocity Controller - Tune First
+## Velocity Controller - Tune First
 
 Because the velocity controller is last in the stack, you want to tune it first.  The B13 command will attempt to move an axis at a requested RPM for 2 seconds while dumping the velocity error to the log.
 
