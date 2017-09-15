@@ -1,6 +1,6 @@
 ## Intro
 
-The firmware used two PID controllers for each axis.  The internet is full of articles describing what a PID controller is, [Wikipedia - PID Controller](https://en.wikipedia.org/wiki/PID_controller). GroundControl allows the user to tweak three values for each controller so that it is tuned properly for the user's setup.  Again, the internet is full of articles describing various philosophies about how to tune such a system, again see the Wikipedia page.
+The firmware uses two PID controllers for each axis.  The internet is full of articles describing what a PID controller is, [Wikipedia - PID Controller](https://en.wikipedia.org/wiki/PID_controller). GroundControl allows the user to tweak three values for each controller so that it is tuned properly for the user's setup.  Again, the internet is full of articles describing various philosophies about how to tune such a system, again see the Wikipedia page.
 
 Users of a stock MaslowCNC never need to tune their PID controllers, the default settings were selected using the stock machine.  However, users with different motors or setups may benefit from some tweaking.
 
