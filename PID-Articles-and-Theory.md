@@ -2,6 +2,10 @@ This is a list of relevant knowledge and discussion for the PID Processes.  It i
 
 ## Velocity PID
 
+The following are some helpful articles:
+
+http://digital.ni.com/public.nsf/allkb/806F6F0B775FAF32862572FA0052F2AB
+
 ### Non-Linear Response Problem
 
 Bar did a good job characterizing the motor's velocity response profile, this profile is not constant and changes under tension:
@@ -12,13 +16,11 @@ Using a velocity PID controller simplifies this somewhat, but is not a complete 
 
 ![](https://discourse-cdn-sjc1.com/standard5/uploads/maslowcnc/optimized/1X/f7325195b6a533474d9dc9acb4c49f7224f6709b_1_690x463.png)
 
-I think the problem is that trying to use a PID to control a non-linear process is likely a bad idea.
-
-The suggested solutions seem to be **Gain Scheduling** and **Linearizing the Output**.  
+Using a PID to control a non-linear process is not great.  The literature suggested solutions seem to be **Gain Scheduling** and **Linearizing the Output**.  
 
 ### Gain Scheduling
 
-Best I can understand, Gain Scheduling is comprised of breaking up the operating range into a series of discrete segments and applying different tuning values to each segment.
+Best I can understand, Gain Scheduling is comprised of breaking up the operating range into a series of discrete segments and applying different tuning values to each segment.  In our case, we could break up the tunings based on the input RPM, different settings for low RPM and high RPM.  I briefly tried this, and was generally unimpressed with the results, plus it clearly adds a layer of complexity.    
 
 http://www.controleng.com/search/search-single-display/back-to-basics-how-gain-scheduling-works/52cd5aac6a456dfb6b1352494e4dd169.html
 
