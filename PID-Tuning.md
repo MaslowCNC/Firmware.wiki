@@ -27,3 +27,8 @@ You can excerpt out the relevant data using the following sed command:
 
 The data can then be pasted into a spreadsheet (I used google sheets) to visualize the error graph like this:
 
+### Minimum Velocity Resolution
+
+The encoders on the Maslow have 8148 steps per revolution and the PID compute process runs every 10 milliseconds (or 100 times per second).  This means at 1RPM each computation of the PID expects to see 1.358 steps (8148/6000).  As a result, the best velocity resolution you can achieve is between .25 RPM and .5 RPM.
+
+This obviously makes hitting the low RPMs accurately very difficult.
