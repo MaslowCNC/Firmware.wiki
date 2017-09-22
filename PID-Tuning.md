@@ -9,7 +9,11 @@
 			* [Non-Linear Response Problem](#non-linear-response-problem)
 				* [Gain Scheduling](#gain-scheduling)
 				* [Linearizing the Output](#linearizing-the-output)
-
+	* [Position Controller - Tune Second](#position-controller---tune-second)
+		* [Tuning Suggestions](#tuning-suggestions)
+		* [Tuning Problems](#tuning-problems)
+			* [Interactions with Rise Time](#interactions-with-rise-time)
+			* [Inconsistent Timing](#inconsistent-timing)
 
 ## Intro
 
@@ -29,10 +33,10 @@ The B13 command will attempt to move an axis at a requested RPM for 2 seconds wh
 
 `B13 R<1,0> L<1,0> Z<0,1> S<##> F<##> I<#>`
 
-R,L,Z - Select Right, Left, or zAxis using a 1.  Only one axis can be enabled.
-S - The starting RPM +,-
-F - The finishing RPM +,-
-I - The number of steps to take between the starting and finishing RPM 1 means only starting, 2 start and finish, and any higher number adds additional steps between the start and finish.  Each step will run for 2 seconds.
+R,L,Z - Select Right, Left, or zAxis using a 1.  Only one axis can be enabled.  
+S - The starting RPM +,-  
+F - The finishing RPM +,-  
+I - The number of steps to take between the starting and finishing RPM 1 means only starting, 2 start and finish, and any higher number adds additional steps between the start and finish.  Each step will run for 2 seconds.  
 
 The log output will contain the something like the following (only much longer):
 
@@ -97,11 +101,11 @@ The B14 command will attempt to move an axis a requested distance while dumping 
 
 `B14 R<1,0> L<1,0> Z<0,1> S<##> F<##> I<#> T<####>`
 
-R,L,Z - Select Right, Left, or zAxis using a 1.  Only one axis can be enabled.
-S - The starting distance to move in mm +,-
-F - The final distance to end up at in mm +,-
-I - The number of steps to take between the starting and finishing distance 1 means only starting, 2 start and finish, and any higher number adds additional steps between the start and finish.
-T - The number of milliseconds to wait between each step.
+R,L,Z - Select Right, Left, or zAxis using a 1.  Only one axis can be enabled.  
+S - The starting distance to move in mm +,-  
+F - The final distance to end up at in mm +,-  
+I - The number of steps to take between the starting and finishing distance 1 means only starting, 2 start and finish, and any higher number adds additional steps between the start and finish.  
+T - The number of milliseconds to wait between each step.  
 
 The log output will contain the something like the following (only much longer):
 
