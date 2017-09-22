@@ -23,7 +23,9 @@ As mentioned the firmware uses two PID controllers in series for each axis.  A p
 
 ### Velocity Controller - Tune First
 
-Because the velocity controller is last in the stack, you want to tune it first.  The B13 command will attempt to move an axis at a requested RPM for 2 seconds while dumping the velocity error to the log.
+Because the velocity controller is last in the stack, you want to tune it first if you are going to tune it.  You can certainly accept the current values for the velocity controller and only tune the position controller.  However, be aware, that if you change the tuning of the velocity controller, you may need to tune the position controller afterwards.
+
+The B13 command will attempt to move an axis at a requested RPM for 2 seconds while dumping the velocity error to the log.
 
 `B13 R<1,0> L<1,0> Z<0,1> S<##> F<##> I<#>`
 
@@ -84,3 +86,71 @@ http://www.controleng.com/search/search-single-display/back-to-basics-how-gain-s
 Alternatively, it sounds like some people attempt to linearize the output.  This sounds like it would work well for systems where the non-linearity can be easily quantified.  Although, I see a number of mentions that such linearity systems don't have to be perfect they just have to nudge things in the right direction.  I also briefly tried this, I applied a formula to the voltage output before it was written to the motor.  For example, increasing the voltage at the higher ends. This was inconsistent and had issues dealing with high tension vs low tension situations and it added complexity as well.
 
 https://electronics.stackexchange.com/questions/198101/how-to-tune-a-pid-controller-to-a-nonlinear-process
+
+### Position Controller - Tune Second
+
+Again, you don't have to tune the velocity controller, but if you want to do it, do it first.  Changes to the velocity controller may require changes to the position controller.
+
+The position controller is in many ways a lot easier to work with.
+
+The B14 command will attempt to move an axis a requested distance while dumping the positional error to the log.
+
+`B14 R<1,0> L<1,0> Z<0,1> S<##> F<##> I<#> T<####>`
+
+R,L,Z - Select Right, Left, or zAxis using a 1.  Only one axis can be enabled.
+S - The starting distance to move in mm +,-
+F - The final distance to end up at in mm +,-
+I - The number of steps to take between the starting and finishing distance 1 means only starting, 2 start and finish, and any higher number adds additional steps between the start and finish.
+T - The number of milliseconds to wait between each step.
+
+The log output will contain the something like the following (only much longer):
+
+You can excerpt out the relevant data using the following sed command:
+
+The data can then be pasted into a spreadsheet (I used google sheets) to visualize the error graph like this:
+
+![](https://image.ibb.co/jeQWb5/image.png)
+
+In the above case the command I used was something like: 
+
+`B14 R1 S.15 F150 I1000 T10`
+
+Which roughly simulated moving the axis at full speed for ten seconds.  For the green line, I moved the axis a shorter distance per step to simulate something more like 150mm/min movement.
+
+You can also focus more closely on a few moves such as the following:
+
+![](https://image.ibb.co/fevQ3k/image.png)
+
+In the case above the command I used was something like:
+
+`B14 R1 S10 F50 I5 T2000`
+
+I use this type of graph to look for subtle oscillations or other issues that get buried in the 1000 step chart.
+
+You graphs may look very different.
+
+#### Tuning Suggestions
+
+When tuning the positional controller you are trying to balance the following:
+1. Move to the set point as fast as possible.  Low rise time.
+2. Don't overshoot the set point too much. Limited overshoot.
+3. Don't create oscillations/vibrations.
+
+Items 1&2 are fairly easy to achieve using the graphs and testing.  The first graph shows you the average position error of a single axis and helps resolve Item 1.  You can vary the steps to simulate the various cutting speeds.  It is usually helpful to graph the existing tunings first and then compare your new settings.  The second graph makes it easier to resolve Item 2.  Some overshoot is ok and will help decrease your rise time, the goal isn't strictly 0 overshoot.   
+
+Item 3 is a bit elusive and subjective.  I normally have to at least manually move the sled around the work surface listening and looking for chain or motor support arm vibrations.  If that seems fine then I usually run some test cut routines (you don't need to be cutting).  I know that the top of the work surface at the center is hard for the motor to traverse left to right, so I often load a file of a square and put an edge right at the top.  Sometimes it takes a few rotations of the cut for the oscillations to appear.  If you have a file or part that was a problem in the past, try it now.
+
+Decreasing Item 3 may mean sacrificing Items 1 & 2.
+
+#### Tuning Problems
+
+##### Interactions with Rise Time
+
+The motors are very capable of accelerating to full speed in less than 10ms.  If you get your rise time too fast, this can cause vibrations particularly at lower speeds.
+
+##### Inconsistent Timing
+
+The movement command frequency and the controller frequency are not tied to each other.  The controller operates using interrupts and happens consistently every 10ms.  The movement command is handled either by a while loop or a delay function that attempts to issue movement commands every 10ms.  A drift of even 1ms can result in a 10hz vibration because 10 times a second the controller is commanded to move double the distance or no distance at all.
+
+I can confirm that issuing movement commands every 14ms while the controller operated at a 10ms frequency did cause vibration issues.  However, we now have the movement command frequency much closer to 10ms. I have been debating whether any remaining jitter is sufficient enough to warrant a reworking of the code so that movement commands are issued at the same time the controller processing happens.  
+
