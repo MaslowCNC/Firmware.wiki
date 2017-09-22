@@ -1,3 +1,16 @@
+**Table of contents**
+
+* [Intro](#intro)
+* [Controllers](#controllers)
+	* [Velocity Controller - Tune First](#velocity-controller---tune-first)
+		* [Tuning Suggestions](#tuning-suggestions)
+		* [Tuning Problems](#tuning-problems)
+			* [Minimum Velocity Resolution](#minimum-velocity-resolution)
+			* [Non-Linear Response Problem](#non-linear-response-problem)
+				* [Gain Scheduling](#gain-scheduling)
+				* [Linearizing the Output](#linearizing-the-output)
+
+
 ## Intro
 
 The firmware uses two PID controllers for each axis in an arrangement often called a [Cascade Control Loop](https://en.wikipedia.org/wiki/PID_controller#Cascade_control).  The internet is full of articles describing what a PID controller is, [Wikipedia - PID Controller](https://en.wikipedia.org/wiki/PID_controller), so we will not go into great detail here.  Instead, the purpose of this page is to document the functions built into the Maslow that allow you to test different settings for the PID controllers and some general guidance about specific PID tuning on the Maslow.
@@ -8,7 +21,7 @@ GroundControl allows the user to tweak three values for each controller so that 
 
 As mentioned the firmware uses two PID controllers in series for each axis.  A positional controller and a velocity controller.  The positional controller attempts to move the router to the desired position by outputting a desired movement speed.  The velocity controller attempts to achieve the speed demanded by the positional controller by outputting a motor voltage.
 
-## Velocity Controller - Tune First
+### Velocity Controller - Tune First
 
 Because the velocity controller is last in the stack, you want to tune it first.  The B13 command will attempt to move an axis at a requested RPM for 2 seconds while dumping the velocity error to the log.
 
@@ -29,7 +42,7 @@ The data can then be pasted into a spreadsheet (I used google sheets) to visuali
 
 You graphs may look very different.
 
-### Tuning Suggestions
+#### Tuning Suggestions
 
 I would recommend starting with the stock settings and running a test that has steps from 10RPM to -10RPM in 1RPM increments.  I would graph this result and then make small changes and repeat this test comparing the graphed results.  Because of the Minimum Velocity Resolution discussed below, I don't believe you can get rid of the +-.5RPM oscillations that you see in the graph.  
 
@@ -39,8 +52,8 @@ My belief is that you shouldn't try and chase perfection in the velocity control
 
 But, if you have the desire, the following are some of my thoughts on the issue.
 
-### Tuning Problems
-#### Minimum Velocity Resolution
+#### Tuning Problems
+##### Minimum Velocity Resolution
 
 The encoders on the Maslow have 8148 steps per revolution and the PID compute process runs every 10 milliseconds (or 100 times per second).  This means at 1RPM each computation of the PID expects to see 1.358 steps (8148/6000).  As a result, the best velocity resolution you can achieve is between .25 RPM and .5 RPM.  This obviously makes hitting the low RPMs accurately very difficult.
 
@@ -50,7 +63,7 @@ The old code used to use a running average of 10 readings as the input to the ve
 
 I tried decreasing the frequency at which the controller operates with little success, it didn't seem to harm anything, but I also didn't see any benefits.
 
-#### Non-Linear Response Problem
+##### Non-Linear Response Problem
 
 Bar did a good job characterizing the motor's velocity response profile, this profile is not constant and changes under tension:
 
@@ -60,13 +73,13 @@ Using a velocity PID controller simplifies this somewhat, but is not a complete 
 
 I will caution that both of these solutions add a lot of complexity to the system.  Plus, the non-linearity of the response changes based on tension, so it is difficult or impossible to linearize the response without knowledge of the tension on the motors.
 
-##### Gain Scheduling
+###### Gain Scheduling
 
 Best I can understand, Gain Scheduling is comprised of breaking up the operating range into a series of discrete segments and applying different tuning values to each segment.  In our case, we could break up the tunings based on the input RPM, different settings for low RPM and high RPM.  I briefly tried this, and was generally unimpressed with the results, plus it clearly adds a layer of complexity.    
 
 http://www.controleng.com/search/search-single-display/back-to-basics-how-gain-scheduling-works/52cd5aac6a456dfb6b1352494e4dd169.html
 
-##### Linearizing the Output
+###### Linearizing the Output
 
 Alternatively, it sounds like some people attempt to linearize the output.  This sounds like it would work well for systems where the non-linearity can be easily quantified.  Although, I see a number of mentions that such linearity systems don't have to be perfect they just have to nudge things in the right direction.  I also briefly tried this, I applied a formula to the voltage output before it was written to the motor.  For example, increasing the voltage at the higher ends. This was inconsistent and had issues dealing with high tension vs low tension situations and it added complexity as well.
 
