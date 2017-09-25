@@ -19,11 +19,11 @@
 
 The firmware uses two PID controllers for each axis in an arrangement often called a [Cascade Control Loop](https://en.wikipedia.org/wiki/PID_controller#Cascade_control).  The internet is full of articles describing what a PID controller is, [Wikipedia - PID Controller](https://en.wikipedia.org/wiki/PID_controller), so we will not go into great detail here.  Instead, the purpose of this page is to document the functions built into the Maslow that allow you to test different settings for the PID controllers and some general guidance about specific PID tuning on the Maslow.
 
-GroundControl allows the user to tweak three values for each controller so that it is tuned properly for the user's setup.  Users of a stock MaslowCNC shouldn't _need_ to tune their PID controllers, the default settings were selected using the stock machine.  However, stock users may still _want_ to tune their PID controllers to see if they can get better results than the stock version.  If you do get better results, please share them in the forum.  Finally, users with different motors or setups will likely benefit from some customization of the settings to their setup.
+GroundControl allows the user to tweak values for each controller so that it is tuned properly for the user's setup.  Users of a stock MaslowCNC shouldn't _need_ to tune their PID controllers, the default settings were selected using the stock machine.  However, stock users may still _want_ to tune their PID controllers to see if they can get better results than the stock version.  If you do get better results, please share them in the forum.  Finally, users with different motors or setups will likely benefit from some customization of the settings to their setup.
 
 ## Controllers
 
-As mentioned the firmware uses two PID controllers in series for each axis.  A positional controller and a velocity controller.  The positional controller attempts to move the router to the desired position by outputting a desired movement speed.  The velocity controller attempts to achieve the speed demanded by the positional controller by outputting a motor voltage.
+As mentioned the firmware uses two PID controllers in series for each axis - a positional controller and a velocity controller.  The positional controller attempts to move the router to the desired position by outputting a desired movement speed.  The velocity controller attempts to achieve the speed demanded by the positional controller by outputting a motor voltage.
 
 ### Velocity Controller - Tune First
 
@@ -37,6 +37,8 @@ R,L,Z - Select Right, Left, or zAxis using a 1.  Only one axis can be enabled.
 S - The starting RPM +,-  
 F - The finishing RPM +,-  
 I - The number of steps to take between the starting and finishing RPM 1 means only starting, 2 start and finish, and any higher number adds additional steps between the start and finish.  Each step will run for 2 seconds.  
+
+Currently, the only way to directly input lines of code into the machine is to use wither Macro1 or Macro2.  You will likely be running the same command over and over again for comparison, so the macros actually make it quite handy.
 
 The log output will contain the something like the following (only much longer):
 
@@ -63,9 +65,9 @@ But, if you have the desire, the following are some of my thoughts on the issue.
 
 The encoders on the Maslow have 8148 steps per revolution and the PID compute process runs every 10 milliseconds (or 100 times per second).  This means at 1RPM each computation of the PID expects to see 1.358 steps (8148/6000).  As a result, the best velocity resolution you can achieve is between .25 RPM and .5 RPM.  This obviously makes hitting the low RPMs accurately very difficult.
 
-To hide this problem the code doesn't even try and turn the motors at extremely low RPMs ~1RPM.  So you may see very flat error lines around 0RPM.  This decreases the likelihood of integrator windup occurring at low RPMs.  But it does mean that the positional controller may settle out not exactly at zero, but in my testing this seems to be less than .1mm, well below our desired error.
+To hide this problem the code doesn't even try and turn the motors at extremely low RPMs ~1RPM.  So you may see very flat error lines around 0RPM.  This decreases the likelihood of integrator windup, discussed at the end, occurring at low RPMs.  But it does mean that the positional controller may settle out not exactly at zero, but in my testing this seems to be less than .1mm, well below our desired error.
 
-The old code used to use a running average of 10 readings as the input to the velocity controller.  This caused the controller to react very slowly at low RPMs and often times introduced oscillations.  I don't think that averaging is a good idea.
+The old code used to use a running average of 10 readings as the input to the velocity controller.  This caused the controller to react very slowly at low RPMs and often times introduced oscillations.  I don't think that averaging is a good idea.  
 
 I tried decreasing the frequency at which the controller operates with little success, it didn't seem to harm anything, but I also didn't see any benefits.
 
@@ -106,6 +108,8 @@ S - The starting distance to move in mm +,-
 F - The final distance to end up at in mm +,-  
 I - The number of steps to take between the starting and finishing distance 1 means only starting, 2 start and finish, and any higher number adds additional steps between the start and finish.  
 T - The number of milliseconds to wait between each step.  
+
+Again, you can store you test command in a Macro to enable easy repeatability.  
 
 The log output will contain the something like the following (only much longer):
 
@@ -158,3 +162,7 @@ The movement command frequency and the controller frequency are not tied to each
 
 I can confirm that issuing movement commands every 14ms while the controller operated at a 10ms frequency did cause vibration issues.  However, we now have the movement command frequency much closer to 10ms. I have been debating whether any remaining jitter is sufficient enough to warrant a reworking of the code so that movement commands are issued at the same time the controller processing happens.  
 
+## General Tuning Comments
+### Integrator Windup
+
+[Integrator Windup](https://en.wikipedia.org/wiki/Integral_windup) is a common problem in PID controllers.  In the maslow, it seems like this issue crops up when the zaxis is operating for a period of time.  This is likely because when this happens the L & R axes try and hold a specific position, but likely accumulate a small error over time.  This small error accumulates significantly when the z-axis is running and as a result, when the machine then starts an XY movement after this point, the machine may jump because of the large integrator.  
