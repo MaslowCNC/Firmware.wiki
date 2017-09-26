@@ -42,30 +42,30 @@ Currently, the only way to directly input lines of code into the machine is to u
 
 The log output will contain the something like the following (only much longer):
 
-`[PE:0.42,0.28,127]
-Sent: B13 R1 S-10 F10 I21
-[PE:0.42,0.28,127]
-B13 R1 S-10 F10 I21
---PID Velocity Test Start--
-Axis=R
-Kp=20.00,Ki=1.00,Kd=0.00
-7.79
-2.27
--0.67
--2.51
--3.24
--2.86
--2.14
--1.40
--0.65
-...
--3.75
--4.11
--3.75
---PID Velocity Test Stop--
+[PE:0.42,0.28,127]  
+Sent: B13 R1 S-10 F10 I21  
+[PE:0.42,0.28,127]  
+B13 R1 S-10 F10 I21  
+--PID Velocity Test Start--  
+Axis=R  
+Kp=20.00,Ki=1.00,Kd=0.00  
+7.79   
+2.27  
+-0.67  
+-2.51  
+-3.24  
+-2.86  
+-2.14  
+-1.40  
+-0.65  
+...  
+-3.75  
+-4.11  
+-3.75  
+--PID Velocity Test Stop--  
+  
+[PEk:-13.59,62.13,0]  
 
-[PEk:-13.59,62.13,0]
-`
 
 You can excerpt out the relevant data using the following sed command:
 
@@ -142,7 +142,30 @@ Again, you can store you test command in a Macro to enable easy repeatability.
 
 The log output will contain the something like the following (only much longer):
 
+[PE:0.42,0.28,127]  
+Sent: B14 R1 S.15 F150 I1000 T10  
+[PE:0.42,0.28,127]  
+B14 R1 S.15 F150 I1000 T10  
+--PID Position Test Start--  
+Axis=R  
+Kp=1100.00,Ki=0.00,Kd=0.00  
+-1.51  
+-1.24  
+-1.86  
+-1.14  
+-1.40  
+-1.65  
+...  
+-1.75  
+-1.11  
+-1.75  
+--PID Position Test Stop--  
+  
+[PEk:-13.59,62.13,0]  
+
 You can excerpt out the relevant data using the following sed command:
+
+`sed -n "/--PID Position Test Start--/,/--PID Position Test Stop--/p" log.txt > PID.csv`
 
 The data can then be pasted into a spreadsheet (I used google sheets) to visualize the error graph like this:
 
