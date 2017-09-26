@@ -42,11 +42,40 @@ Currently, the only way to directly input lines of code into the machine is to u
 
 The log output will contain the something like the following (only much longer):
 
+`[PE:0.42,0.28,127]
+Sent: B13 R1 S-10 F10 I21
+[PE:0.42,0.28,127]
+B13 R1 S-10 F10 I21
+--PID Velocity Test Start--
+Axis=R
+Kp=20.00,Ki=1.00,Kd=0.00
+7.79
+2.27
+-0.67
+-2.51
+-3.24
+-2.86
+-2.14
+-1.40
+-0.65
+...
+-3.75
+-4.11
+-3.75
+--PID Velocity Test Stop--
+
+[PEk:-13.59,62.13,0]
+`
+
 You can excerpt out the relevant data using the following sed command:
+
+`sed -n "/--PID Velocity Test Start--/,/--PID Velocity Test Stop--/p" log.txt > PID.csv`
 
 The data can then be pasted into a spreadsheet (I used google sheets) to visualize the error graph like this:
 
-![](https://image.ibb.co/e0GWR5/image.png)
+![](https://image.ibb.co/h4XKG5/image.png)
+
+For this graph I used the command `B13 R1 S-10 F10 I21`  This was run on the default settings prior to September 25, 2017.
 
 You graphs may look very different.
 
