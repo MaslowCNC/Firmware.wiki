@@ -146,13 +146,13 @@ You can excerpt out the relevant data using the following sed command:
 
 The data can then be pasted into a spreadsheet (I used google sheets) to visualize the error graph like this:
 
-![](https://image.ibb.co/jeQWb5/image.png)
+![](https://image.ibb.co/dVxuG5/image.png)
 
 In the above case the command I used was something like: 
 
 `B14 R1 S.15 F150 I1000 T10`
 
-Which roughly simulated moving the axis at full speed for ten seconds.  For the green line, I moved the axis a shorter distance per step to simulate something more like 150mm/min movement.
+Which roughly simulated moving the axis at full speed for ten seconds.  The blue line demonstrates the default settings prior to September 25, 2017 and the red line is my new version.
 
 You can also focus more closely on a few moves such as the following:
 
