@@ -19,7 +19,7 @@
 
 The firmware uses two PID controllers for each axis in an arrangement often called a [Cascade Control Loop](https://en.wikipedia.org/wiki/PID_controller#Cascade_control).  The internet is full of articles describing what a PID controller is, [Wikipedia - PID Controller](https://en.wikipedia.org/wiki/PID_controller), so we will not go into great detail here.  Instead, the purpose of this page is to document the functions built into the Maslow that allow you to test different settings for the PID controllers and some general guidance about specific PID tuning on the Maslow.
 
-GroundControl allows the user to tweak values for each controller so that it is tuned properly for the user's setup.  Users of a stock MaslowCNC shouldn't _need_ to tune their PID controllers, the default settings were selected using the stock machine.  However, stock users may still _want_ to tune their PID controllers to see if they can get better results than the stock version.  If you do get better results, please share them in the forum.  Finally, users with different motors or setups will likely benefit from some customization of the settings to their setup.
+Users of a stock MaslowCNC shouldn't _need_ to tune their PID controllers, the default settings were selected using the stock machine.  However, stock users may still _want_ to tune their PID controllers to see if they can get better results than the stock version.  If you do get better results, please share them in the forum.  Finally, users with different motors or setups will likely benefit from some customization of the settings to their setup.
 
 ## Controllers
 
@@ -77,11 +77,13 @@ The data can then be pasted into a spreadsheet (I used google sheets) to visuali
 
 For this graph I used the command `B13 R1 S-10 F10 I21`  This was run on the default settings prior to September 25, 2017.
 
-You graphs may look very different.
+Your graphs may look very different.
 
 #### Tuning Suggestions
 
-I would recommend starting with the stock settings and running a test that has steps from 10RPM to -10RPM in 1RPM increments.  I would graph this result and then make small changes and repeat this test comparing the graphed results.  Because of the Minimum Velocity Resolution discussed below, I don't believe you can get rid of the +-.5RPM oscillations that you see in the graph.  
+I would recommend starting with the stock settings and running a test that has steps from 10RPM to -10RPM in 1RPM increments.  I would graph this result and then make small changes and repeat this test comparing the graphed results.  Because of the Minimum Velocity Resolution discussed below, I don't believe you can get rid of the +-.5RPM oscillations that you see in the graph.
+
+The maximum speed of the motors is about 17RPM, it is worth running a few tests to confirm that these upper end speeds are working properly, but in my experience the slower speeds are the more difficult one.  The Firmware currently limits the maximum speed request from the positional controller at 20RPM, this is to allow a little head room to actually hit the maximum RPM of the motors, so feel free to test speeds up to 20RPM to see how they react.  
 
 Also because of the Non-Linearity of the motors, also discussed below, you may not be able to get each RPM to average zero error.  In my experience, it isn't essential to get an average of zero errors, instead the more important aspect is to have as few oscillations as possible in the velocity output.  The positional controller is able to compensate for the non-zero error, but has a harder time compensating for random oscillations.
 
