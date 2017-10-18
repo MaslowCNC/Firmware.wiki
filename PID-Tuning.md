@@ -217,6 +217,12 @@ The movement command frequency and the controller frequency are not tied to each
 I can confirm that issuing movement commands every 14ms while the controller operated at a 10ms frequency did cause vibration issues.  However, we now have the movement command frequency much closer to 10ms. I have been debating whether any remaining jitter is sufficient enough to warrant a reworking of the code so that movement commands are issued at the same time the controller processing happens.  
 
 ## General Tuning Comments
-### Integrator Windup
+### Integrator Term
+
+It very well may be the case that the Ki term should always remain zero.  There are a number of problems with using an integrator in our setup:
+* Integrator Windup - Discussed below
+* Required Overshoot - If using the standard Proportional on Error system, the integrator term can only be decreased by overshooting the setpoint.  A problem for the positional controller.
+* Inverted Term - The position and velocity controllers run in both the positive and negative direction. When the direction inverts, the integrator has the wrong direction.  You can't simply flip the integrator, because then the integrator never decreases because it never sees overshoot.
 
 [Integrator Windup](https://en.wikipedia.org/wiki/Integral_windup) is a common problem in PID controllers.  In the maslow, it seems like this issue crops up when the zaxis is operating for a period of time.  This is likely because when this happens the L & R axes try and hold a specific position, but likely accumulate a small error over time.  This small error accumulates significantly when the z-axis is running and as a result, when the machine then starts an XY movement after this point, the machine may jump because of the large integrator.  
+
