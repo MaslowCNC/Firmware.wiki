@@ -12,6 +12,8 @@ When developing and testing firmware, you can get a spare Arduino and run experi
 - Tests (once you write them :) can run in a CI environment, ease testing, and prevent regressions
 - Arduinos are between hard and impossible to debug, but the simulator interfaces directly with GDB and most GUI wrappers.
 
+Here's a teaser pic
+![maslow_in_gdbgui](https://user-images.githubusercontent.com/1854995/36358062-ba0c0902-14bc-11e8-98f7-00e66e10ee4d.jpg)
 ## Want to try it out? Here's how
 ### Install simavr
 From the [Simavr docs](https://github.com/buserror/simavr):
