@@ -3,7 +3,7 @@
 
 # Maslow Firmware Setup
 
-Installing new firmware on your machine is important. We will be coming out with new firmware versions weekly so at least at first be prepared to do this regularly. This process will also install the proper drivers to connect to your Arduino on some older computers so if you have trouble connecting it can be helpful to do this process on the same computer you will control the machine with.
+Installing new firmware on your machine is important. We come out with a new firmware version every other week so be prepared to do this regularly. This process will also install the proper drivers to connect to your Arduino on some older computers so if you have trouble connecting it can be helpful to do this process on the same computer you will control the machine with.
 
 ### Step 1: Connect Your Arduino
 Connect your Arduino to your computer using the provided USB cable.
