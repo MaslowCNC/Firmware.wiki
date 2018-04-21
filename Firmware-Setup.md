@@ -9,7 +9,9 @@ Installing new firmware on your machine is important. We come out with a new fir
 Connect your Arduino to your computer using the provided USB cable.
 
 ### Step 2: Download The Arduino IDE
-Download and install the Arduino IDE from [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software). 
+Download and install the Arduino IDE from [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software).
+Note - For Windows there are three options: "Windows Installer", "Windows Zip", and "Windows App".
+       Some users have reported problems with the "Windows App" version. 
 ![Download IDE](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Download%20IDE.jpg)
 
 ### Step 3: Download The Latest Maslow Firmware
