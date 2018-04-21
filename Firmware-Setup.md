@@ -9,7 +9,8 @@ Installing new firmware on your machine is important. We come out with a new fir
 Connect your Arduino to your computer using the provided USB cable.
 
 ### Step 2: Download The Arduino IDE
-Download and install the Arduino IDE from [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software).
+Download and install the last Arduino IDE from [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software). Older versions of Arduino IDE have problems with libraries when compiling the firmware, so make sure you have the latest version.
+
 Note - For Windows there are three options: "Windows Installer", "Windows Zip", and "Windows App".
        Some users have reported problems with the "Windows App" version. 
 ![Download IDE](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Download%20IDE.jpg)
@@ -27,7 +28,7 @@ Select the board type by clicking **Tools -> Board -> Arduino/Genuino Mega or Me
 ![Select Board Type](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Select%20Board.jpg)
 
 ### Step 6: Select The Serial Port 
-Select the correct port to connect to by clicking **Tools -> Port -> Your Port**. On Windows this will be something like COM3, on Mac and Linux computers it will be something like dev/tty/. You can find the right one by plugging and unplugging your Arduino board and checking which option disappears. 
+Select the correct port to connect to by clicking **Tools -> Port -> Your Port**. On Windows this will be something like COM3, on Mac and Linux computers it will be something like dev/tty/. You can find the right one by plugging and unplugging your Arduino compatible board and checking which option disappears. 
 ![Select Serial Port](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/Select%20COM%20Port.jpg)
 
 ### Step 7: Upload The Firmware
