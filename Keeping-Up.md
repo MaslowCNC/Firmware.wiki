@@ -1,4 +1,4 @@
-The error message 
+The error message:
 
 ![](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/posErrorAlarm/alarm.PNG)
 
