@@ -1,6 +1,6 @@
 The error message 
 
-{pictures}
+![](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/posErrorAlarm/alarm.PNG)
 
 Shows up when the sled's position exceeds a target distance away from where it should be. There are a number of reasons this can happen and solutions for when it does.
 
@@ -20,4 +20,4 @@ The best place to start diagnosing what is going on is to check all the cables, 
 
 If you want to turn this warning system off that can be done by entering a very large number for how much positional error is needed to trigger the warning. Keep in mind when turning of the warning that it can be a useful indicator that something is wrong.
 
-{picture}
+![](https://github.com/MaslowCNC/Firmware/blob/master/Documentation/posErrorAlarm/alarmSetting.PNG)
