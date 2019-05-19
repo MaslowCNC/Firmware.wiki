@@ -83,7 +83,7 @@ In terminal window 2, run the serial monitor:
 
 In terminal window 3, run the debugger:
 
-    avg-gdb .pioenvs/simavr/firmware.elf
+    avr-gdb .pioenvs/simavr/firmware.elf
 
 Then tell gdb to connect to the simduino process:
 
