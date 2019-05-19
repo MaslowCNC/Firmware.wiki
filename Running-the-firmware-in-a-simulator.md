@@ -28,9 +28,12 @@ First, install some dev pacakges. On my [Ubuntu MinimalCD](https://help.ubuntu.c
     sudo apt install build-essential git make gcc-avr gcc libelf-dev picocom avr-libc  freeglut3-dev pkg-config gdb-avr
 
 Now clone the Simavr repo:
+
     git clone https://github.com/buserror/simavr.git
 
+
 And install:
+
     make install RELEASE=1
 
 ### Install PlatformIO
@@ -39,22 +42,30 @@ If you don't already have a favorite IDE for developing Maslow, I recommend chec
 Install the IDE, then follow [these](http://docs.platformio.org/en/latest/faq.html#faq-install-shell-commands) instructions to get the command line tools in your PATH.
 
 If you just want the minimal command line build tools on Mac OS:
+
     brew install platformio
 
 If you just want the minimal command line build tools on Linux, I *think* this will work for you:
+
     apt-get python2.7 python-pip
     pip install platformio
 
+
 ### Build simduino
 The simduino example that comes with simavr has a few issues, so we have our own variant. Let's build it:
+
     cd simduino
     make
 
 ### Alright, let's do some simulatin'!
 Build and run the simulator for the simavr variant of the firmware:
+
+    cd ..
     platformio run -t simulate -e simavr
 
+
 Once this is running, you can open another terminal window and talk to it directly over the serial port:
+
     platformio device monitor -e simavr
 
 Or fire up Ground Controler, set the serial port to /tmp/simavr-uart0, and... well... let me know if you figured out how to get GC to talk with the simluator properly, cause I haven't quite.
@@ -63,15 +74,19 @@ Or fire up Ground Controler, set the serial port to /tmp/simavr-uart0, and... we
 I haven't wrapped this yet with a neat little PlatformIO command, but if you sort of know what you're doing, this might get you going.
 
 In terminal window 1, run the simulator in debug mode:
+
     ./simduino/simduino .pioenvs/simavr/firmware.elf -d
 
 In terminal window 2, run the serial monitor:
+
     platformio device monitor -e simavr
 
 In terminal window 3, run the debugger:
+
     avg-gdb .pioenvs/simavr/firmware.elf
 
 Then tell gdb to connect to the simduino process:
+
     target remote localhost:1234
 
 Note: The firmware will run slower than normal under the debugger. Way slower.
